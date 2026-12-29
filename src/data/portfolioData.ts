@@ -175,12 +175,12 @@ export const PRICING_TIERS: PricingTier[] = [
     id: 'tier-1',
     tier: 'Tier 1',
     name: 'Single-Page Landing Site',
-    priceRange: '₹2,499 – ₹3,499',
+    priceRange: 'Starting ₹1,499/-',
     delivery: '1–2 Days',
     features:
       '1 long-scroll responsive page (Home, About, Services, Gallery, Contact), direct WhatsApp chat button, free static hosting setup.',
     idealFor: 'Local businesses, tutors & quick launches',
-    packageValue: 'Tier 1 — Single-Page Landing Site (₹2,499 – ₹3,499)',
+    packageValue: 'Tier 1 — Single-Page Landing Site (Starting ₹1,499/-)',
   },
   {
     id: 'tier-2',
