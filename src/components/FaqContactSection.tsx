@@ -22,17 +22,25 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
     setErrorMsg('');
   }, [name, selectedPackage, details]);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const trimmedName = name.trim();
-    const trimmedDetails = details.trim();
+  const trimmedName = name.trim();
+  const trimmedDetails = details.trim();
+  const isFormValid = trimmedName.length > 0 && trimmedDetails.length >= 10;
 
+  const validateDetails = () => {
     if (!trimmedName) {
-      setErrorMsg('Please enter your name so I can address you in my reply.');
-      return;
+      setErrorMsg('Please enter your name before continuing.');
+      return false;
     }
     if (trimmedDetails.length < 10) {
-      setErrorMsg('Please share a brief note about your project (at least 10 characters).');
+      setErrorMsg('Please enter your project details (at least 10 characters) before continuing.');
+      return false;
+    }
+    return true;
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!validateDetails()) {
       return;
     }
 
@@ -193,23 +201,50 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
               )}
 
               {!preparedUrl ? (
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <button
-                    type="submit"
-                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer whitespace-nowrap"
-                  >
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    Continue to Email
-                  </button>
-                  <a
-                    href={liveWhatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-teal-400/40 bg-teal-500/10 px-5 py-3 text-sm font-semibold text-teal-200 transition-colors hover:bg-teal-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 whitespace-nowrap"
-                  >
-                    <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                    WhatsApp Me
-                  </a>
+                <div className="space-y-2.5">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <button
+                      type="submit"
+                      aria-disabled={!isFormValid}
+                      className={`inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                        isFormValid
+                          ? 'bg-amber-500 text-slate-950 hover:bg-amber-400 cursor-pointer'
+                          : 'bg-amber-500/35 text-slate-950/60 cursor-not-allowed'
+                      }`}
+                    >
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                      Continue to Email
+                    </button>
+
+                    {isFormValid ? (
+                      <a
+                        href={liveWhatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-teal-400/40 bg-teal-500/10 px-5 py-3 text-sm font-semibold text-teal-200 transition-colors hover:bg-teal-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 whitespace-nowrap"
+                      >
+                        <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                        WhatsApp Me
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        aria-disabled="true"
+                        onClick={validateDetails}
+                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-teal-400/20 bg-teal-500/[0.04] px-5 py-3 text-sm font-semibold text-teal-200/45 cursor-not-allowed whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                      >
+                        <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                        WhatsApp Me
+                      </button>
+                    )}
+                  </div>
+
+                  {!isFormValid && !errorMsg && (
+                    <p className="text-[11px] text-slate-400">
+                      Fill your name and project details (min 10 characters) to enable Email &amp;
+                      WhatsApp.
+                    </p>
+                  )}
                 </div>
               ) : (
                 <div className="space-y-3 rounded-xl border border-teal-400/35 bg-teal-500/[0.08] p-4">
@@ -252,18 +287,6 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <MessageSquare className="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
-                <span>WhatsApp:</span>
-                <a
-                  href={DEVELOPER_PROFILE.whatsappBase}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono-tabular font-medium text-white underline decoration-slate-600 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400"
-                >
-                  {DEVELOPER_PROFILE.whatsappDisplay}
-                </a>
-              </div>
             </div>
           </div>
         </div>
