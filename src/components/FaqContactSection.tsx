@@ -31,7 +31,7 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
     const trimmedDetails = details.trim();
 
     if (!trimmedName) {
-      setErrorMsg('Please enter your name so I can address you on WhatsApp.');
+      setErrorMsg('Please enter your name so I can address you in my reply.');
       return;
     }
     if (trimmedDetails.length < 10) {
@@ -39,17 +39,35 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
       return;
     }
 
+    const subject = `Project Inquiry: ${selectedPackage} — ${trimmedName}`;
     const message = [
       `Hi Mrityunjay, I'm ${trimmedName}.`,
       `Package of interest: ${selectedPackage}`,
       `Project details: ${trimmedDetails}`,
     ].join('\n');
 
-    const whatsappUrl = `${DEVELOPER_PROFILE.whatsappBase}?text=${encodeURIComponent(message)}`;
+    const mailtoUrl = `mailto:${DEVELOPER_PROFILE.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(message)}`;
     setPreparedMessage(message);
-    setPreparedUrl(whatsappUrl);
+    setPreparedUrl(mailtoUrl);
     setErrorMsg('');
+
+    // Directly trigger the user's default email client without a popup
+    window.location.href = mailtoUrl;
   };
+
+  const liveWhatsappText = [
+    name.trim() ? `Hi Mrityunjay, I'm ${name.trim()}.` : 'Hi Mrityunjay,',
+    `Package of interest: ${selectedPackage}`,
+    details.trim() ? `Project details: ${details.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const liveWhatsappUrl = `${DEVELOPER_PROFILE.whatsappBase}?text=${encodeURIComponent(
+    liveWhatsappText
+  )}`;
 
   const handleCopyMessage = async () => {
     if (!preparedMessage) return;
@@ -122,17 +140,17 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
             </div>
           </div>
 
-          {/* Right Column: Interactive WhatsApp Inquiry Form */}
+          {/* Right Column: Interactive Email Inquiry Form */}
           <div
             id="contact"
             className="rounded-2xl border border-white/[0.09] bg-[#0f1626] p-6 sm:p-8 lg:col-span-6"
           >
             <p className="text-xs font-medium text-amber-400">Start Your Build</p>
             <h3 className="font-display mt-1.5 text-2xl font-bold tracking-tight text-white">
-              Discuss your project on WhatsApp.
+              Send your project inquiry by email.
             </h3>
             <p className="mt-2 text-sm text-slate-400">
-              Select a package and share your goal to prepare a ready-to-send inquiry message.
+              Select a package and share your goal to prepare a ready-to-send email draft.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
@@ -200,27 +218,47 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
               )}
 
               {!preparedUrl ? (
-                <button
-                  type="submit"
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
-                >
-                  <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                  Continue to WhatsApp
-                </button>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <button
+                    type="submit"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer whitespace-nowrap"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    Continue to Email
+                  </button>
+                  <a
+                    href={liveWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-teal-400/40 bg-teal-500/10 px-5 py-3 text-sm font-semibold text-teal-200 transition-colors hover:bg-teal-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 whitespace-nowrap"
+                  >
+                    <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                    WhatsApp Me
+                  </a>
+                </div>
               ) : (
                 <div className="space-y-3 rounded-xl border border-teal-400/35 bg-teal-500/[0.08] p-4">
                   <p className="text-xs font-medium text-teal-200">
-                    Your WhatsApp message is ready. Click below to open WhatsApp with it pre-filled:
+                    Opening your email app now. You can also send this inquiry directly on WhatsApp
+                    or copy the text:
                   </p>
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <a
                       href={preparedUrl}
+                      className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 py-2.5 text-xs font-semibold text-slate-950 whitespace-nowrap transition-colors hover:bg-amber-400"
+                    >
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                      Open Email App
+                    </a>
+
+                    <a
+                      href={liveWhatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-teal-500 px-4 py-2.5 text-xs font-semibold text-slate-950 whitespace-nowrap transition-colors hover:bg-teal-400"
                     >
                       <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                      Open WhatsApp Now
+                      Open WhatsApp
                     </a>
 
                     <button
@@ -245,36 +283,51 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
               )}
             </form>
 
-            {/* Direct email contact line */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-5 text-xs text-slate-400">
-              <div className="flex items-center gap-2 min-w-0">
-                <Mail className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-                <span>Direct email:</span>
-                <a
-                  href={`mailto:${DEVELOPER_PROFILE.email}`}
-                  className="font-medium text-white underline decoration-slate-600 underline-offset-4 transition-colors hover:text-amber-300 hover:decoration-amber-400 truncate"
+            {/* Direct contact lines: Email & WhatsApp */}
+            <div className="mt-6 space-y-3 border-t border-white/[0.08] pt-5 text-xs text-slate-400">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Mail className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                  <span>Direct email:</span>
+                  <a
+                    href={`mailto:${DEVELOPER_PROFILE.email}`}
+                    className="font-medium text-white underline decoration-slate-600 underline-offset-4 transition-colors hover:text-amber-300 hover:decoration-amber-400 truncate"
+                  >
+                    {DEVELOPER_PROFILE.email}
+                  </a>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 transition-colors hover:text-white cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  {DEVELOPER_PROFILE.email}
-                </a>
+                  {copiedEmail ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-teal-400" aria-hidden="true" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      Copy
+                    </>
+                  )}
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 transition-colors hover:text-white cursor-pointer whitespace-nowrap shrink-0"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-teal-400" aria-hidden="true" />
-                    Copied
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    Copy
-                  </>
-                )}
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <MessageSquare className="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+                <span>WhatsApp:</span>
+                <a
+                  href={DEVELOPER_PROFILE.whatsappBase}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono-tabular font-medium text-white underline decoration-slate-600 underline-offset-4 transition-colors hover:text-teal-300 hover:decoration-teal-400"
+                >
+                  {DEVELOPER_PROFILE.whatsappDisplay}
+                </a>
+              </div>
             </div>
           </div>
         </div>

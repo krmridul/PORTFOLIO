@@ -67,7 +67,8 @@ export const DEVELOPER_PROFILE = {
   subheadline:
     'Combining a B.Tech CSE engineering foundation with modern AI-accelerated development workflows, I help businesses, schools, coaching institutes, and startups launch high-speed websites and locked digital stores in days instead of weeks.',
   email: 'devmrityunjaykr@gmail.com',
-  whatsappBase: 'https://wa.me/',
+  whatsappBase: 'https://wa.me/916206455413',
+  whatsappDisplay: '+91 6206455413',
 };
 
 export const SECURITY_AUDIT_CHECKS: SecurityAuditCheck[] = [
