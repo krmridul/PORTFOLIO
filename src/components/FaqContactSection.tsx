@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Copy, Mail, MessageSquare } from 'lucide-react';
+import { ChevronDown, Mail, MessageSquare } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
 import { DEVELOPER_PROFILE, FAQ_ITEMS, PACKAGE_OPTIONS } from '../data/portfolioData';
 
@@ -15,9 +15,6 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
   const [details, setDetails] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [preparedUrl, setPreparedUrl] = useState<string | null>(null);
-  const [preparedMessage, setPreparedMessage] = useState('');
-  const [copiedMsg, setCopiedMsg] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   // Reset confirmation preview if user edits fields after preparing
   useEffect(() => {
@@ -49,7 +46,6 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
     const mailtoUrl = `mailto:${DEVELOPER_PROFILE.email}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(message)}`;
-    setPreparedMessage(message);
     setPreparedUrl(mailtoUrl);
     setErrorMsg('');
 
@@ -68,27 +64,6 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
   const liveWhatsappUrl = `${DEVELOPER_PROFILE.whatsappBase}?text=${encodeURIComponent(
     liveWhatsappText
   )}`;
-
-  const handleCopyMessage = async () => {
-    if (!preparedMessage) return;
-    try {
-      await navigator.clipboard.writeText(preparedMessage);
-      setCopiedMsg(true);
-      setTimeout(() => setCopiedMsg(false), 2000);
-    } catch {
-      setCopiedMsg(false);
-    }
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(DEVELOPER_PROFILE.email);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      setCopiedEmail(false);
-    }
-  };
 
   return (
     <section id="faq" className="bg-[#070b14] py-16 sm:py-24">
@@ -140,7 +115,7 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
             </div>
           </div>
 
-          {/* Right Column: Interactive Email Inquiry Form */}
+          {/* Right Column: Interactive Email & WhatsApp Inquiry Form */}
           <div
             id="contact"
             className="rounded-2xl border border-white/[0.09] bg-[#0f1626] p-6 sm:p-8 lg:col-span-6"
@@ -150,7 +125,7 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
               Send your project inquiry by email.
             </h3>
             <p className="mt-2 text-sm text-slate-400">
-              Select a package and share your goal to prepare a ready-to-send email draft.
+              Select a package and share your goal to prepare a ready-to-send inquiry.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
@@ -239,8 +214,7 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
               ) : (
                 <div className="space-y-3 rounded-xl border border-teal-400/35 bg-teal-500/[0.08] p-4">
                   <p className="text-xs font-medium text-teal-200">
-                    Opening your email app now. You can also send this inquiry directly on WhatsApp
-                    or copy the text:
+                    Opening your email app now. You can also send this inquiry directly on WhatsApp:
                   </p>
                   <div className="flex flex-wrap items-center gap-2.5">
                     <a
@@ -260,24 +234,6 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
                       <MessageSquare className="h-4 w-4" aria-hidden="true" />
                       Open WhatsApp
                     </a>
-
-                    <button
-                      type="button"
-                      onClick={handleCopyMessage}
-                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-white/15 px-3.5 py-2.5 text-xs font-medium text-slate-200 whitespace-nowrap transition-colors hover:bg-white/[0.06] cursor-pointer"
-                    >
-                      {copiedMsg ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-teal-400" aria-hidden="true" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          Copy Text
-                        </>
-                      )}
-                    </button>
                   </div>
                 </div>
               )}
@@ -285,35 +241,15 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
 
             {/* Direct contact lines: Email & WhatsApp */}
             <div className="mt-6 space-y-3 border-t border-white/[0.08] pt-5 text-xs text-slate-400">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 min-w-0">
-                  <Mail className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-                  <span>Direct email:</span>
-                  <a
-                    href={`mailto:${DEVELOPER_PROFILE.email}`}
-                    className="font-medium text-white underline decoration-slate-600 underline-offset-4 transition-colors hover:text-amber-300 hover:decoration-amber-400 truncate"
-                  >
-                    {DEVELOPER_PROFILE.email}
-                  </a>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 transition-colors hover:text-white cursor-pointer whitespace-nowrap shrink-0"
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <Mail className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                <span>Direct email:</span>
+                <a
+                  href={`mailto:${DEVELOPER_PROFILE.email}`}
+                  className="font-medium text-white underline decoration-slate-600 underline-offset-4 transition-colors hover:text-amber-300 hover:decoration-amber-400 truncate"
                 >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-teal-400" aria-hidden="true" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      Copy
-                    </>
-                  )}
-                </button>
+                  {DEVELOPER_PROFILE.email}
+                </a>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
