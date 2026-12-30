@@ -30,7 +30,9 @@ export function Navbar({ onStartProject }: NavbarProps) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single clean wordmark */}
         <a
-          href="#top"
+          href="https://mskodex.github.io/MSKodex-Labs/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 transition-colors hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-sm"
         >
           {DEVELOPER_PROFILE.brand}
