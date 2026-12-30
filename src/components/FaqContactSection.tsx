@@ -46,7 +46,7 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
 
     const subject = `Project Inquiry: ${selectedPackage} — ${trimmedName}`;
     const message = [
-      `Hi Mrityunjay, I'm ${trimmedName}.`,
+      `Hi mskodex Labs, I'm ${trimmedName}.`,
       `Package of interest: ${selectedPackage}`,
       `Project details: ${trimmedDetails}`,
     ].join('\n');
@@ -62,7 +62,7 @@ export function FaqContactSection({ selectedPackage, onPackageChange }: FaqConta
   };
 
   const liveWhatsappText = [
-    name.trim() ? `Hi Mrityunjay, I'm ${name.trim()}.` : 'Hi Mrityunjay,',
+    name.trim() ? `Hi mskodex Labs, I'm ${name.trim()}.` : 'Hi mskodex Labs,',
     `Package of interest: ${selectedPackage}`,
     details.trim() ? `Project details: ${details.trim()}` : '',
   ]

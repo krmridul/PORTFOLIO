@@ -46,7 +46,9 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
 
             {/* Unboxed developer profile metadata */}
             <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400 sm:text-[13px]">
-              <span className="font-semibold text-slate-200">{DEVELOPER_PROFILE.name}</span>
+              <span className="font-semibold text-slate-200">
+                Founder: {DEVELOPER_PROFILE.name}
+              </span>
               <span aria-hidden="true" className="text-slate-600">
                 ·
               </span>

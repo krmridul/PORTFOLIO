@@ -12,7 +12,7 @@ export function Footer() {
             {DEVELOPER_PROFILE.brand}
           </a>
           <p className="mt-1 text-xs text-slate-500">
-            {DEVELOPER_PROFILE.name} · B.Tech CSE
+            Founder: {DEVELOPER_PROFILE.name} · B.Tech CSE
           </p>
         </div>
 

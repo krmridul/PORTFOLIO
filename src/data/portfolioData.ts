@@ -59,8 +59,8 @@ export interface FaqItem {
 }
 
 export const DEVELOPER_PROFILE = {
-  brand: 'Mrityunjay.dev',
-  name: 'Mrityunjay Kumar',
+  brand: 'mskodex labs.dev',
+  name: 'M.sharma @mskodex Labs',
   education: 'B.Tech in Computer Science & Engineering (CSE)',
   badge: 'AI-Powered Fast Delivery • Launch in 2–5 Days',
   headline: 'I Build Secure, Revenue-Ready Websites & Web Apps — 3x Faster with AI.',
